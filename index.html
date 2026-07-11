@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HerbisVPN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo"><i class="fas fa-feather-pointer"></i>HerbisVPN</div>
+      <div id="headerRight">
+        <button class="btn btn-ghost btn-sm" onclick="goTo('auth')">Войти</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="view active" id="view-landing">
+    <div class="wrap">
+      <section class="hero">
+        <h1 class="serif">Приватный доступ в интернет</h1>
+        <p>Оплата переводом. Подключение за 5 минут.</p>
+        <button class="btn btn-primary" onclick="goTo('auth')">Подключиться</button>
+      </section>
+
+      <section class="section">
+        <h2 class="serif">Как это работает</h2>
+        <div class="how-list">
+          <div class="how-item"><div class="how-num">01</div><div><h3>Регистрация</h3><p>Укажите телефон, придёт код подтверждения</p></div></div>
+          <div class="how-item"><div class="how-num">02</div><div><h3>Пополнение</h3><p>Переведите сумму, укажите ваш ID в комментарии</p></div></div>
+          <div class="how-item"><div class="how-num">03</div><div><h3>Тариф</h3><p>Выберите срок — от 3 дней до года</p></div></div>
+          <div class="how-item"><div class="how-num">04</div><div><h3>Подключение</h3><p>Скопируйте ссылку в приложение — доступ открыт</p></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="serif">Тарифы</h2>
+        <div class="plans-grid" id="plansGridLanding"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer id="landingFooter">© 2026 HerbisVPN · +7 923 123-45-67</footer>
+
+  <script src="function.js"></script>
+</body>
+</html>

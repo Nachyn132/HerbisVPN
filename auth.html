@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация — HerbisVPN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goTo('landing')"><i class="fas fa-feather-pointer"></i>HerbisVPN</div>
+      <div id="headerRight">
+        <button class="btn btn-ghost btn-sm" onclick="goTo('auth')">Войти</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="view active" id="view-auth">
+    <div class="auth-wrap">
+      <div class="auth-card">
+
+        <div id="loginForm">
+          <h2 class="serif">Вход</h2>
+          <p class="sub">Введите номер телефона</p>
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 999 000 00 00" id="loginPhone">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="sendCode('login')">Получить код</button>
+          <div class="auth-switch">Нет аккаунта? <a onclick="showAuthForm('register')">Зарегистрироваться</a></div>
+        </div>
+
+        <div id="registerForm" style="display:none;">
+          <h2 class="serif">Регистрация</h2>
+          <p class="sub">Это займёт минуту</p>
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 999 000 00 00" id="regPhone">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="sendCode('register')">Получить код</button>
+          <div class="auth-switch">Уже есть аккаунт? <a onclick="showAuthForm('login')">Войти</a></div>
+        </div>
+
+        <div id="codeForm" style="display:none;">
+          <h2 class="serif">Введите код</h2>
+          <p class="sub">Мы отправили код по СМС</p>
+          <div class="field">
+            <label>Код из СМС</label>
+            <input type="text" placeholder="0000" maxlength="4" id="smsCode">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="confirmCode()">Подтвердить</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="function.js"></script>
+</body>
+</html>

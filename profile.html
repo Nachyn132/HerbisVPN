@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — HerbisVPN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goTo('landing')"><i class="fas fa-feather-pointer"></i>HerbisVPN</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="pill" onclick="navTo('balance')"><i class="fas fa-coins"></i><span id="balPill">1240</span> ₽</div>
+        <button class="btn btn-ghost btn-sm" onclick="navTo('settings')"><i class="fas fa-user"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="view active" id="view-dashboard">
+    <div class="wrap">
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-page="overview" onclick="navTo('overview')">Обзор</button>
+        <button class="dash-tab" data-page="balance" onclick="navTo('balance')">Баланс</button>
+        <button class="dash-tab" data-page="plans" onclick="navTo('plans')">Тарифы</button>
+        <button class="dash-tab" data-page="connect" onclick="navTo('connect')">Подключение</button>
+        <button class="dash-tab" data-page="invite" onclick="navTo('invite')">Пригласить</button>
+        <button class="dash-tab" data-page="settings" onclick="navTo('settings')">Настройки</button>
+      </div>
+
+      <!-- ОБЗОР -->
+      <div class="dash-page active" id="dp-overview">
+        <div id="announcements"></div>
+        <div id="expiringBanner"></div>
+
+        <div class="card">
+          <div class="balance-row">
+            <div>
+              <h3 style="margin-bottom:6px;">Баланс</h3>
+              <div class="balance-big"><span id="balVal">1240</span><small> ₽</small></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="navTo('balance')">Пополнить</button>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:14px; font-size:15px; color:var(--text2);">Мои тарифы</h3>
+        <div id="mySubs"></div>
+      </div>
+
+      <!-- БАЛАНС -->
+      <div class="dash-page" id="dp-balance">
+        <div class="card">
+          <div class="balance-big"><span id="balVal2">1240</span><small> ₽</small></div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-circle-info"></i>Как пополнить</h3>
+          <div class="step"><div class="num">1</div><div class="text">Переведите нужную сумму на реквизиты ниже</div></div>
+          <div class="step"><div class="num">2</div><div class="text">Укажите <strong>ваш ID</strong> в комментарии к переводу — без этого баланс не зачислится</div></div>
+          <div class="step"><div class="num">3</div><div class="text">Нажмите «Я перевёл(а)» и дождитесь подтверждения (обычно до 30 минут)</div></div>
+
+          <div class="id-box">
+            <div class="label">Ваш ID для перевода</div>
+            <div class="val">USR-48213</div>
+            <div class="warn">⚠ Без этого ID баланс не будет зачислен</div>
+          </div>
+
+          <div class="req-box">
+            <div class="num-copy">
+              <span><strong>СБП / Карта:</strong> +7 999 123-45-67</span>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Номер скопирован')">Копировать</button>
+            </div>
+            <div style="color:var(--text3); font-size:12px; margin-top:6px;">Карта: 1234 5678 9012 3456</div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="transferBtn" onclick="handleTransfer()">Я перевёл(а)</button>
+          <div class="transfer-status" id="transferStatus">Ждём подтверждения от администратора...</div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-clock-rotate-left"></i>История операций</h3>
+          <div id="txHistory"></div>
+        </div>
+      </div>
+
+      <!-- ТАРИФЫ -->
+      <div class="dash-page" id="dp-plans">
+        <div class="plans-grid" id="plansGridDash"></div>
+      </div>
+
+      <!-- ПОДКЛЮЧЕНИЕ -->
+      <div class="dash-page" id="dp-connect">
+        <div class="card">
+          <h3><i class="fas fa-mobile-screen"></i>Инструкция по устройствам</h3>
+          <div class="connect-tabs">
+            <button class="tab-btn active" data-tab="android" onclick="switchTab('android')">Android</button>
+            <button class="tab-btn" data-tab="ios" onclick="switchTab('ios')">iPhone</button>
+            <button class="tab-btn" data-tab="win" onclick="switchTab('win')">Windows</button>
+          </div>
+
+          <div class="tab-content active" id="tab-android">
+            <div class="step"><div class="num">1</div><div class="text">Скачайте <strong>v2rayNG</strong> из Google Play</div></div>
+            <div class="step"><div class="num">2</div><div class="text">Скопируйте ссылку нужного тарифа в разделе «Обзор»</div></div>
+            <div class="step"><div class="num">3</div><div class="text">«+» → «Импорт из буфера обмена»</div></div>
+            <div class="step"><div class="num">4</div><div class="text">Нажмите кнопку подключения</div></div>
+          </div>
+
+          <div class="tab-content" id="tab-ios">
+            <div class="step"><div class="num">1</div><div class="text">Скачайте <strong>Shadowrocket</strong> или <strong>Happ</strong> из App Store</div></div>
+            <div class="step"><div class="num">2</div><div class="text">Скопируйте ссылку нужного тарифа в разделе «Обзор»</div></div>
+            <div class="step"><div class="num">3</div><div class="text">Конфигурация добавится автоматически</div></div>
+            <div class="step"><div class="num">4</div><div class="text">Включите переключатель подключения</div></div>
+          </div>
+
+          <div class="tab-content" id="tab-win">
+            <div class="step"><div class="num">1</div><div class="text">Скачайте <strong>v2rayN</strong> с официального сайта</div></div>
+            <div class="step"><div class="num">2</div><div class="text">Скопируйте ссылку нужного тарифа в разделе «Обзор»</div></div>
+            <div class="step"><div class="num">3</div><div class="text">«Серверы» → «Импорт из буфера обмена»</div></div>
+            <div class="step"><div class="num">4</div><div class="text">ПКМ по серверу → «Установить как активный»</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <p style="color:var(--text2); font-size:13px; margin-bottom:10px;">Не получается подключиться?</p>
+          <button class="btn btn-ghost" onclick="showToast('Открываем чат поддержки...')"><i class="fas fa-headset"></i> Написать в поддержку</button>
+        </div>
+      </div>
+
+      <!-- ПРИГЛАСИТЬ ДРУЗЕЙ -->
+      <div class="dash-page" id="dp-invite">
+        <div class="card">
+          <h3><i class="fas fa-gift"></i>Приглашайте друзей</h3>
+          <p style="font-size:13px; color:var(--text2); line-height:1.5; margin-bottom:6px;">
+            Друг получает скидку <strong style="color:var(--text)">15%</strong> на первую покупку.
+            Вы получаете <strong style="color:var(--text)">7 дней</strong> бесплатно за каждого, кто оплатит тариф.
+          </p>
+
+          <div class="ref-stats">
+            <div class="ref-stat"><div class="num" id="refCount">3</div><div class="label">Приглашено</div></div>
+            <div class="ref-stat"><div class="num" id="refDays">14</div><div class="label">Бонусных дней</div></div>
+          </div>
+
+          <div class="ref-link-row">
+            <input type="text" id="refLink" value="herbisvpn.ru/invite/USR-48213" readonly>
+            <button class="btn btn-primary btn-sm" onclick="copyRefLink()">Копировать</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- НАСТРОЙКИ -->
+      <div class="dash-page" id="dp-settings">
+        <div class="card">
+          <div class="field"><label>Телефон</label><input type="tel" value="+7 999 000 00 00"></div>
+          <button class="btn btn-ghost" onclick="showToast('Изменения сохранены')">Сохранить</button>
+        </div>
+
+        <div class="card">
+          <h3>Уведомления</h3>
+          <div class="toggle-row">
+            <div><div class="t-label">Напоминать об окончании подписки</div><div class="t-sub">СМС за 2 дня до истечения тарифа</div></div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><div class="t-label">Уведомлять об акциях</div><div class="t-sub">Изредка, не чаще раза в месяц</div></div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-ghost btn-block" onclick="if(confirm('Выйти из аккаунта?')){ showToast('Вы вышли'); setTimeout(() => goTo('landing'), 400); }">Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR МОДАЛКА -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeQr()"><i class="fas fa-xmark"></i></button>
+      <h3>Сканируйте в приложении</h3>
+      <div class="qr-img"><img id="qrImg" src="" alt="QR код конфига"></div>
+      <p>Откройте VPN-клиент → «Импорт по QR-коду» → наведите камеру на изображение</p>
+    </div>
+  </div>
+
+  <!-- ПЛАВАЮЩИЙ ВИДЖЕТ: ССЫЛКИ НА TELEGRAM -->
+  <div class="fab-widget">
+    <button class="fab-btn" onclick="toggleFab()"><i class="fas fa-paper-plane"></i></button>
+    <div class="fab-panel" id="fabPanel">
+      <div class="fab-title">Мы в Telegram</div>
+      <div class="fab-link-row" onclick="claimBonus('tg-channel')">
+        <i class="fas fa-bullhorn"></i>
+        <div><div class="fab-link-name">Канал</div><div class="fab-link-sub" id="fabChannelSub">Новости и статус серверов</div></div>
+      </div>
+      <div class="fab-link-row" onclick="claimBonus('tg-bot')">
+        <i class="fas fa-robot"></i>
+        <div><div class="fab-link-name">Бот</div><div class="fab-link-sub" id="fabBotSub">Покупка прямо в Telegram</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="function.js"></script>
+</body>
+</html>
